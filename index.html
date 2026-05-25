@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CEFACL - Bureau d'Ingénieur Conseil certifié ISO 9001, membre FIDIC et CHA.N.I.E. Plus de 30 ans d'expertise en Côte d'Ivoire.">
+    <title>CEFACL — Bureau d'Ingénieur Conseil | Abidjan, Côte d'Ivoire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET ===== */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; font-size:16px; }
+        body { font-family:'DM Sans',sans-serif; color:#2d2d2d; background:#f8f6f1; line-height:1.6; overflow-x:hidden; }
+
+        /* ===== VARIABLES ===== */
+        :root {
+            --gd: #1a4a2e; --go: #4a7c3f; --gk: #0a1a0e;
+            --au: #c9a227; --al: #d4b53c;
+            --ow: #f8f6f1; --at: #2d2d2d;
+            --gm: #666; --gl: #e8e5e0; --wh: #fff;
+            --s1: 0 2px 12px rgba(0,0,0,.08);
+            --s2: 0 6px 24px rgba(0,0,0,.12);
+            --s3: 0 12px 48px rgba(0,0,0,.18);
+            --sg: 0 4px 24px rgba(201,162,39,.3);
+            --tr: all .3s cubic-bezier(.4,0,.2,1);
+            --cn: 1200px; --px: clamp(1rem,5vw,4rem); --py: clamp(4rem,8vw,7rem);
+        }
+
+        /* ===== UTILITIES ===== */
+        .tag {
+            display:inline-flex; align-items:center; gap:.625rem;
+            font-size:.75rem; font-weight:600; letter-spacing:.2em;
+            text-transform:uppercase; color:var(--au); margin-bottom:1rem;
+        }
+        .tag::before { content:''; display:block; width:24px; height:2px; background:var(--au); flex-shrink:0; }
+        h2.hl { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; line-height:1.2; }
+        h2.hl.lh { color:var(--wh); } h2.hl.dk { color:var(--at); }
+
+        /* ===== ANIMATIONS ===== */
+        .fi,.fi-l,.fi-r { opacity:0; transition:opacity .7s ease,transform .7s ease; }
+        .fi { transform:translateY(30px); } .fi-l { transform:translateX(-40px); } .fi-r { transform:translateX(40px); }
+        .fi.in,.fi-l.in,.fi-r.in { opacity:1; transform:none; }
+        .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+        .d4{transition-delay:.4s} .d5{transition-delay:.5s} .d6{transition-delay:.6s}
+
+        /* ===== NAV ===== */
+        #nav {
+            position:fixed; inset:0 0 auto; z-index:1000;
+            padding:1.25rem var(--px); transition:var(--tr);
+        }
+        #nav.scrolled {
+            background:rgba(10,26,14,.97); backdrop-filter:blur(10px);
+            padding:.875rem var(--px); box-shadow:0 2px 20px rgba(0,0,0,.3);
+        }
+        .nav-inner {
+            max-width:var(--cn); margin:0 auto;
+            display:flex; align-items:center; justify-content:space-between; gap:2rem;
+        }
+        .logo { display:flex; align-items:center; gap:.75rem; text-decoration:none; flex-shrink:0; }
+        .logo-img { width:48px; height:48px; object-fit:contain; }
+        .logo-text { display:flex; flex-direction:column; line-height:1; }
+        .logo-name { font-family:'Playfair Display',serif; font-weight:700; font-size:1.25rem; color:var(--wh); letter-spacing:.05em; }
+        .logo-sub { font-size:.6rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; color:var(--au); margin-top:2px; }
+        .nav-links { display:flex; list-style:none; gap:.25rem; align-items:center; }
+        .nav-links a { font-size:.875rem; font-weight:500; color:rgba(255,255,255,.85); text-decoration:none; padding:.5rem .875rem; border-radius:4px; transition:var(--tr); }
+        .nav-links a:not(.nav-cta):hover { color:var(--wh); background:rgba(255,255,255,.08); }
+        .nav-cta { background:var(--au)!important; color:var(--gk)!important; font-weight:600!important; }
+        .nav-cta:hover { background:var(--al)!important; transform:translateY(-1px); box-shadow:var(--sg)!important; }
+        .iso-badge {
+            display:flex; align-items:center; gap:.5rem; padding:.375rem .75rem;
+            border:1px solid rgba(201,162,39,.4); border-radius:4px;
+            font-size:.7rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--au);
+        }
+        .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+        .hamburger span { display:block; width:24px; height:2px; background:var(--wh); transition:var(--tr); transform-origin:center; }
+        .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+        /* ===== MOBILE MENU ===== */
+        #mob { display:none; position:fixed; inset:0; background:rgba(10,26,14,.98); z-index:999; flex-direction:column; align-items:center; justify-content:center; gap:2rem; }
+        #mob.open { display:flex; }
+        #mob a { font-family:'Playfair Display',serif; font-size:2rem; font-weight:600; color:var(--wh); text-decoration:none; transition:var(--tr); }
+        #mob a:hover { color:var(--au); }
+        #mob .mob-cta { font-size:1.25rem!important; font-family:'DM Sans',sans-serif!important; font-weight:600!important; background:var(--au); color:var(--gk)!important; padding:.75rem 2.5rem; border-radius:4px; }
+
+        /* ===== BUTTONS ===== */
+        .btn-g {
+            display:inline-flex; align-items:center; gap:.625rem; padding:.9rem 2rem;
+            background:var(--au); color:var(--gk); font-weight:600; font-size:.9rem;
+            letter-spacing:.03em; text-decoration:none; border-radius:4px; border:2px solid var(--au);
+            transition:var(--tr); font-family:'DM Sans',sans-serif;
+        }
+        .btn-g:hover { background:var(--al); border-color:var(--al); transform:translateY(-2px); box-shadow:var(--sg); }
+        .btn-g svg { transition:transform .3s ease; } .btn-g:hover svg { transform:translateX(4px); }
+        .btn-o {
+            display:inline-flex; align-items:center; gap:.625rem; padding:.9rem 2rem;
+            background:transparent; color:var(--wh); font-weight:500; font-size:.9rem;
+            text-decoration:none; border-radius:4px; border:2px solid rgba(255,255,255,.35);
+            transition:var(--tr); font-family:'DM Sans',sans-serif;
+        }
+        .btn-o:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); transform:translateY(-2px); }
+
+        /* ===== HERO ===== */
+        #accueil { min-height:100vh; display:flex; flex-direction:column; background:#060f08; overflow:hidden; position:relative; }
+
+        /* ---- Slider ⅔ ---- */
+        .hero-slider { flex:0 0 66.67vh; height:66.67vh; position:relative; overflow:hidden; }
+        .hero-slide { position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
+        .hero-slide.active { opacity:1; }
+        .hero-slide img { width:100%; height:100%; object-fit:cover; filter:brightness(.75) saturate(.9); }
+        .hero-slider::after {
+            content:''; position:absolute; bottom:0; left:0; right:0;
+            height:40%; background:linear-gradient(to bottom,transparent,rgba(6,15,8,.95));
+            z-index:2; pointer-events:none;
+        }
+        .slider-arrow {
+            position:absolute; top:50%; transform:translateY(-50%); z-index:10;
+            background:rgba(0,0,0,.38); border:1px solid rgba(255,255,255,.25);
+            color:rgba(255,255,255,.9); font-size:2rem; line-height:1.2;
+            cursor:pointer; padding:.4rem .85rem; border-radius:4px; transition:var(--tr);
+        }
+        .slider-arrow:hover { background:var(--au); color:var(--gk); border-color:var(--au); }
+        .slider-prev { left:1.5rem; } .slider-next { right:1.5rem; }
+        .slider-dots {
+            position:absolute; bottom:4.75rem; left:50%; transform:translateX(-50%);
+            z-index:10; display:flex; gap:.5rem; align-items:center;
+        }
+        .slider-dot {
+            width:8px; height:8px; border-radius:50%;
+            background:rgba(255,255,255,.35); cursor:pointer;
+            border:none; padding:0; transition:var(--tr);
+        }
+        .slider-dot.active { background:var(--au); transform:scale(1.35); }
+
+        /* Client logos marquee */
+        .slider-clients {
+            position:absolute; bottom:0; left:0; right:0; z-index:10;
+            padding:.55rem var(--px); overflow:hidden;
+            background:rgba(6,15,8,.78); backdrop-filter:blur(6px);
+            border-top:1px solid rgba(201,162,39,.22);
+            display:flex; align-items:center; gap:1.25rem;
+        }
+        .slider-clients-label {
+            font-size:.6rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+            color:var(--au); white-space:nowrap; flex-shrink:0;
+        }
+        .slider-clients-scroll {
+            flex:1; overflow:hidden; position:relative;
+        }
+        .slider-clients-scroll::before,.slider-clients-scroll::after {
+            content:''; position:absolute; top:0; bottom:0; width:48px; z-index:1; pointer-events:none;
+        }
+        .slider-clients-scroll::before { left:0; background:linear-gradient(to right,rgba(6,15,8,.8),transparent); }
+        .slider-clients-scroll::after  { right:0; background:linear-gradient(to left,rgba(6,15,8,.8),transparent); }
+        .slider-clients-track {
+            display:flex; gap:2.5rem; align-items:center;
+            animation:marquee-logos 42s linear infinite; width:max-content;
+        }
+        .slider-clients-track img {
+            height:32px; width:auto; object-fit:contain;
+            opacity:.75; flex-shrink:0; transition:opacity .3s;
+            background:rgba(255,255,255,.92); padding:3px 8px; border-radius:4px;
+        }
+        .slider-clients-track img:hover { opacity:1; }
+        @keyframes marquee-logos { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+        /* ---- Bottom text ⅓ ---- */
+        .hero-bottom {
+            flex:1; min-height:33.33vh; display:flex; align-items:center;
+            background:linear-gradient(135deg,#060f08 0%,#0f2d1a 40%,#1a4a2e 70%,#0a1f0d 100%);
+            position:relative; overflow:hidden;
+        }
+        .hero-bottom::before {
+            content:''; position:absolute; inset:0;
+            background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                             linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+            background-size:64px 64px;
+        }
+        .hero-bottom-inner {
+            position:relative; z-index:1; display:flex; align-items:center;
+            width:100%; max-width:var(--cn); margin:0 auto;
+            padding:1.25rem var(--px);
+        }
+        .hb-title { flex:0 0 auto; max-width:340px; }
+        .hb-sub   { flex:1; padding:0 2.5rem; }
+        .hb-ctas  { flex:0 0 auto; }
+        .hb-divider { width:1px; height:64px; background:rgba(255,255,255,.15); flex-shrink:0; }
+
+        /* Hero text elements */
+        .hero-eye { display:flex; align-items:center; gap:.75rem; margin-bottom:.5rem; opacity:0; animation:up .8s ease .3s forwards; }
+        .hero-line { width:40px; height:2px; background:var(--au); }
+        .hero-eye span { font-size:.78rem; font-weight:600; letter-spacing:.25em; text-transform:uppercase; color:var(--au); }
+        .hero-h1 { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,2.4vw,2rem); font-weight:900; line-height:1.2; color:var(--wh); margin-bottom:0; opacity:0; animation:up .8s ease .5s forwards; }
+        .hero-h1 em { font-style:italic; color:var(--au); }
+        .hero-sub { font-size:.875rem; color:rgba(255,255,255,.7); margin-bottom:.75rem; opacity:0; animation:up .8s ease .7s forwards; }
+        .hero-sub strong { color:rgba(255,255,255,.9); font-weight:500; }
+        .hero-badges { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:0; opacity:0; animation:up .8s ease .9s forwards; }
+        .badge { display:flex; align-items:center; gap:.4rem; padding:.35rem .75rem; border:1px solid rgba(201,162,39,.35); background:rgba(201,162,39,.07); border-radius:30px; font-size:.72rem; font-weight:500; color:rgba(255,255,255,.85); }
+        .badge-dot { width:5px; height:5px; border-radius:50%; background:var(--au); flex-shrink:0; }
+        .hero-ctas { display:flex; flex-direction:column; gap:.625rem; opacity:0; animation:up .8s ease 1.1s forwards; }
+        @keyframes up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+        /* ===== ABOUT ===== */
+        #a-propos { padding:var(--py) var(--px); background:var(--ow); }
+        .about-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+        .about-text p { color:#555; font-size:1rem; line-height:1.8; margin-bottom:1.25rem; }
+        .about-text p.lead { font-size:1.1rem; color:var(--at); font-weight:500; }
+        .certifs-logos { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--gl); }
+        .certif-logo { display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+        .certif-logo img { height:56px; width:auto; object-fit:contain; filter:grayscale(.3); transition:filter .3s ease; }
+        .certif-logo:hover img { filter:grayscale(0); }
+        .certif-logo span { font-size:.65rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gm); }
+        .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+        .stat-card { background:var(--wh); border-radius:8px; padding:2rem 1.5rem; box-shadow:var(--s1); border-bottom:3px solid var(--gd); transition:var(--tr); }
+        .stat-card:nth-child(2){border-bottom-color:var(--au)} .stat-card:nth-child(3){border-bottom-color:var(--go)} .stat-card:nth-child(4){border-bottom-color:var(--au)}
+        .stat-card:hover { transform:translateY(-4px); box-shadow:var(--s2); }
+        .stat-n { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--gd); line-height:1; margin-bottom:.5rem; }
+        .stat-n sup { font-size:1.5rem; }
+        .stat-l { font-size:.875rem; font-weight:500; color:var(--gm); line-height:1.4; }
+
+        /* ===== PRESTATIONS ===== */
+        #prestations { padding:var(--py) var(--px); background:var(--wh); }
+        .sec-hd { max-width:var(--cn); margin:0 auto 4rem; text-align:center; }
+        .sec-hd p { max-width:600px; margin:1rem auto 0; color:var(--gm); font-size:1.05rem; line-height:1.7; }
+        .prest-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+        .prest-card { background:var(--ow); border-radius:8px; overflow:hidden; border:1px solid var(--gl); transition:var(--tr); position:relative; }
+        .prest-card::before,.prest-card::after { content:''; position:absolute; left:0; right:0; height:4px; transform:scaleX(0); transition:transform .4s ease; }
+        .prest-card::before { top:0; background:var(--gd); transform-origin:left; }
+        .prest-card::after  { bottom:0; background:var(--au); transform-origin:right; }
+        .prest-card:hover { transform:translateY(-8px); box-shadow:var(--s3); background:var(--wh); }
+        .prest-card:hover::before,.prest-card:hover::after { transform:scaleX(1); }
+        .prest-photo { height:180px; overflow:hidden; position:relative; }
+        .prest-photo img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; filter:brightness(.85); }
+        .prest-card:hover .prest-photo img { transform:scale(1.06); filter:brightness(1); }
+        .prest-photo-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,transparent 30%,rgba(26,74,46,.6) 100%); }
+        .prest-body { padding:1.75rem 2rem 2rem; }
+        .prest-icon-small { width:44px; height:44px; background:linear-gradient(135deg,var(--gd),var(--go)); border-radius:6px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+        .prest-icon-small svg { width:22px; height:22px; stroke:var(--au); fill:none; stroke-width:1.5; }
+        .prest-card h3 { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; color:var(--at); margin-bottom:.625rem; }
+        .prest-card > .prest-body > p { font-size:.875rem; color:var(--gm); line-height:1.7; margin-bottom:1rem; }
+        .prest-list { list-style:none; display:flex; flex-direction:column; gap:.4rem; }
+        .prest-list li { font-size:.84rem; color:#555; display:flex; align-items:flex-start; gap:.5rem; line-height:1.5; }
+        .prest-list li::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--au); margin-top:.45em; flex-shrink:0; }
+
+        /* ===== RÉALISATIONS ===== */
+        #realisations { padding:var(--py) var(--px); background:var(--at); }
+        #realisations .sec-hd p { color:rgba(255,255,255,.6); }
+        .real-grid {
+            max-width:var(--cn); margin:0 auto;
+            display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:6px;
+        }
+        .real-item { position:relative; overflow:hidden; border-radius:4px; cursor:pointer; }
+        .real-item.tall  { grid-row:span 2; }
+        .real-item.wide  { grid-column:span 2; }
+        .real-item img { width:100%; height:100%; object-fit:cover; transition:transform .6s ease; filter:brightness(.85) saturate(.85); }
+        .real-item:hover img { transform:scale(1.07); filter:brightness(1) saturate(1); }
+        .real-item::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%); }
+        .real-cap { position:absolute; bottom:0; left:0; right:0; z-index:1; padding:.875rem 1rem; }
+        .real-cap-tag { font-size:.63rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--au); display:block; margin-bottom:.2rem; }
+        .real-cap-title { font-size:.82rem; font-weight:500; color:var(--wh); line-height:1.3; }
+
+        /* ===== MÉTIERS ===== */
+        #nos-metiers { padding:var(--py) var(--px); background:linear-gradient(160deg,#0a1a0e 0%,#1a4a2e 100%); position:relative; overflow:hidden; }
+        #nos-metiers::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px); background-size:48px 48px; }
+        #nos-metiers .sec-hd { position:relative; z-index:1; }
+        #nos-metiers .sec-hd p { color:rgba(255,255,255,.6); }
+        .metiers-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; position:relative; z-index:1; }
+        .metier-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:8px; overflow:hidden; transition:var(--tr); }
+        .metier-card:hover { background:rgba(255,255,255,.08); border-color:rgba(201,162,39,.4); transform:translateY(-6px); box-shadow:0 12px 40px rgba(0,0,0,.3); }
+        .metier-photo { height:160px; position:relative; overflow:hidden; }
+        .metier-photo img { width:100%; height:100%; object-fit:cover; transition:transform .6s ease; filter:brightness(.7) saturate(.8); }
+        .metier-card:hover .metier-photo img { transform:scale(1.08); filter:brightness(.85) saturate(1); }
+        .metier-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,rgba(10,26,14,.2) 0%,rgba(10,26,14,.6) 100%); }
+        .metier-icon-ov { position:absolute; bottom:.875rem; left:1rem; z-index:1; width:44px; height:44px; background:rgba(201,162,39,.85); backdrop-filter:blur(4px); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; transition:var(--tr); }
+        .metier-card:hover .metier-icon-ov { background:var(--au); transform:scale(1.08); }
+        .metier-body { padding:1.5rem 1.75rem 1.75rem; }
+        .metier-body h3 { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--wh); margin-bottom:.625rem; line-height:1.3; }
+        .metier-body p { font-size:.84rem; color:rgba(255,255,255,.6); line-height:1.65; margin-bottom:1.25rem; }
+        .metier-lnk { font-size:.78rem; font-weight:600; color:var(--au); text-decoration:none; letter-spacing:.05em; text-transform:uppercase; display:inline-flex; align-items:center; gap:.5rem; transition:gap .3s ease; }
+        .metier-lnk:hover { gap:.75rem; }
+        .metier-lnk::after { content:'→'; }
+
+        /* ===== CLIENTS ===== */
+        #nos-clients { padding:var(--py) var(--px); background:var(--at); color:var(--wh); }
+        .clients-hd { max-width:var(--cn); margin:0 auto 3rem; }
+        .clients-hd p { max-width:600px; margin:1rem 0 0; color:rgba(255,255,255,.6); font-size:1.05rem; line-height:1.7; }
+        .clients-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:3rem 5rem; }
+        .client-group h3 { font-family:'Playfair Display',serif; font-size:1.125rem; font-weight:600; color:var(--au); margin-bottom:1.25rem; padding-bottom:.75rem; border-bottom:1px solid rgba(201,162,39,.25); }
+        .client-list { list-style:none; display:flex; flex-direction:column; gap:.6rem; }
+        .client-list li { font-size:.9rem; color:rgba(255,255,255,.75); display:flex; align-items:flex-start; gap:.625rem; line-height:1.5; }
+        .client-list li::before { content:''; width:4px; height:4px; border-radius:50%; background:var(--au); margin-top:.55em; flex-shrink:0; }
+        .client-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .client-tag { display:inline-block; padding:.375rem .75rem; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:4px; font-size:.8rem; color:rgba(255,255,255,.75); font-weight:500; transition:var(--tr); }
+        .client-tag:hover { background:rgba(201,162,39,.15); border-color:rgba(201,162,39,.4); color:var(--wh); }
+        .clients-note { max-width:var(--cn); margin:2.5rem auto 0; padding:1.25rem 1.5rem; background:rgba(255,255,255,.04); border-left:3px solid var(--au); border-radius:0 4px 4px 0; font-size:.9rem; color:rgba(255,255,255,.7); font-style:italic; }
+
+        /* ===== KPIs ===== */
+        #kpis { padding:4rem var(--px); background:var(--gd); }
+        .kpis-inner { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; }
+        .kpi { text-align:center; padding:1rem; border-right:1px solid rgba(255,255,255,.1); }
+        .kpi:last-child { border-right:none; }
+        .kpi-n { font-family:'Playfair Display',serif; font-size:clamp(2.25rem,4vw,3.5rem); font-weight:900; color:var(--au); line-height:1; margin-bottom:.5rem; }
+        .kpi-l { font-size:.8rem; font-weight:500; color:rgba(255,255,255,.65); text-transform:uppercase; letter-spacing:.1em; }
+
+        /* ===== EQUIPE ===== */
+        #equipe { padding:var(--py) var(--px); background:var(--ow); }
+        .equipe-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+        .equipe-text p { color:#555; line-height:1.8; margin-bottom:1.25rem; }
+        .equipe-text p.lead { font-size:1.1rem; color:var(--at); font-weight:500; }
+        .vals-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+        .val { background:var(--wh); border-radius:8px; padding:1.5rem; box-shadow:var(--s1); border-left:3px solid var(--gd); transition:var(--tr); }
+        .val:nth-child(2){border-left-color:var(--au)} .val:nth-child(3){border-left-color:var(--go)} .val:nth-child(4){border-left-color:var(--au)} .val:nth-child(5){grid-column:span 2;border-left-color:var(--gd)}
+        .val:hover { transform:translateX(4px); box-shadow:var(--s2); }
+        .val-icon { font-size:1.5rem; margin-bottom:.5rem; }
+        .val-name { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--at); margin-bottom:.25rem; }
+        .val-desc { font-size:.825rem; color:var(--gm); line-height:1.5; }
+        .join-box { margin-top:2rem; padding:1.5rem; background:var(--wh); border-radius:8px; border-left:3px solid var(--au); box-shadow:var(--s1); }
+        .join-box p:first-child { font-weight:600; color:var(--gd); font-size:.9rem; margin-bottom:.5rem; }
+        .join-box p:nth-child(2) { font-size:.875rem; color:#666; margin-bottom:1rem; }
+
+        /* ===== CONTACT ===== */
+        #contact { padding:var(--py) var(--px); background:var(--wh); }
+        .contact-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; align-items:start; }
+        .contact-info>p { color:var(--gm); line-height:1.7; margin-bottom:2rem; }
+        .contact-details { display:flex; flex-direction:column; gap:1.25rem; }
+        .c-item { display:flex; align-items:flex-start; gap:1rem; }
+        .c-icon { width:40px; height:40px; background:var(--gd); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem; }
+        .c-lbl { font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gm); display:block; margin-bottom:.2rem; }
+        .c-val { font-size:.9rem; color:var(--at); font-weight:500; line-height:1.6; }
+        .c-val a { color:var(--gd); text-decoration:none; }
+        .c-val a:hover { color:var(--au); }
+        .map-wrap { margin-top:2rem; height:200px; border-radius:8px; overflow:hidden; border:1px solid var(--gl); }
+        .map-wrap iframe { width:100%; height:100%; border:0; }
+        .form-wrap { background:var(--ow); border-radius:12px; padding:2.5rem; box-shadow:var(--s2); }
+        .form-wrap h3 { font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:700; color:var(--at); margin-bottom:1.75rem; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .fg { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.25rem; }
+        .fg label { font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--at); }
+        .fg input,.fg select,.fg textarea { padding:.875rem 1rem; border:1.5px solid var(--gl); border-radius:6px; font-family:'DM Sans',sans-serif; font-size:.9rem; color:var(--at); background:var(--wh); transition:var(--tr); outline:none; width:100%; }
+        .fg input:focus,.fg select:focus,.fg textarea:focus { border-color:var(--gd); box-shadow:0 0 0 3px rgba(26,74,46,.1); }
+        .fg input.err,.fg textarea.err { border-color:#e53935; }
+        .err-msg { font-size:.75rem; color:#e53935; display:none; }
+        .err-msg.show { display:block; }
+        .fg textarea { resize:vertical; min-height:120px; }
+        .btn-send { width:100%; padding:1rem; background:var(--gd); color:var(--wh); font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:600; border:none; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.5rem; transition:var(--tr); letter-spacing:.03em; }
+        .btn-send:hover { background:var(--go); transform:translateY(-2px); box-shadow:var(--s2); }
+        .form-ok { display:none; text-align:center; padding:2rem; }
+        .form-ok.show { display:block; }
+        .form-ok-icon { font-size:3rem; margin-bottom:1rem; }
+        .form-ok h4 { font-family:'Playfair Display',serif; color:var(--gd); margin-bottom:.5rem; }
+        .form-ok p { color:#666; font-size:.9rem; }
+
+        /* ===== FOOTER ===== */
+        footer { background:#060f08; color:rgba(255,255,255,.7); padding:4rem var(--px) 2rem; }
+        .footer-grid { max-width:var(--cn); margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:3rem; padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,.08); }
+        .footer-brand p { font-size:.875rem; line-height:1.7; color:rgba(255,255,255,.5); margin:1.25rem 0 1.5rem; }
+        .footer-certifs { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .fcertif { padding:.3rem .625rem; border:1px solid rgba(201,162,39,.3); border-radius:3px; font-size:.7rem; font-weight:600; letter-spacing:.1em; color:var(--au); text-transform:uppercase; }
+        .footer-col h4 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:600; color:var(--wh); margin-bottom:1.25rem; }
+        .footer-links { list-style:none; display:flex; flex-direction:column; gap:.625rem; }
+        .footer-links a { font-size:.875rem; color:rgba(255,255,255,.5); text-decoration:none; display:flex; align-items:center; gap:.375rem; transition:var(--tr); }
+        .footer-links a::before { content:'›'; color:var(--au); }
+        .footer-links a:hover { color:var(--wh); padding-left:4px; }
+        .fci { margin-bottom:1rem; }
+        .fci span { font-size:.72rem; color:rgba(255,255,255,.35); text-transform:uppercase; letter-spacing:.1em; display:block; margin-bottom:.2rem; }
+        .fci p,.fci a { font-size:.875rem; color:rgba(255,255,255,.6); text-decoration:none; line-height:1.5; }
+        .fci a { color:var(--au); }
+        .footer-btm { max-width:var(--cn); margin:2rem auto 0; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; font-size:.8rem; color:rgba(255,255,255,.35); }
+        .footer-btm em { color:var(--au); font-style:normal; font-weight:500; }
+
+        /* ===== SCROLL TOP ===== */
+        #top-btn { position:fixed; bottom:2rem; right:2rem; width:48px; height:48px; background:var(--gd); border:2px solid var(--au); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:var(--tr); opacity:0; pointer-events:none; z-index:100; }
+        #top-btn.show { opacity:1; pointer-events:auto; }
+        #top-btn:hover { background:var(--au); transform:translateY(-3px); }
+        #top-btn svg { width:20px; height:20px; stroke:var(--wh); fill:none; stroke-width:2.5; }
+        #top-btn:hover svg { stroke:var(--gk); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width:1024px) {
+            .hero-slider { flex:0 0 56vh; height:56vh; }
+            .hero-bottom-inner { flex-wrap:wrap; gap:.75rem; }
+            .hb-divider { display:none; }
+            .hb-title,.hb-sub,.hb-ctas { flex:0 0 100%; max-width:none; }
+            .hb-sub { padding:0; }
+            .hero-ctas { flex-direction:row; }
+            .about-grid,.equipe-grid,.contact-grid { grid-template-columns:1fr; gap:3rem; }
+            .prest-grid,.metiers-grid { grid-template-columns:repeat(2,1fr); }
+            .footer-grid { grid-template-columns:1fr 1fr; gap:2.5rem; }
+            .clients-grid { grid-template-columns:1fr; gap:2rem; }
+            .real-grid { grid-template-columns:repeat(2,1fr); }
+            .real-item.wide { grid-column:span 1; }
+            .real-item.tall { grid-row:span 1; }
+        }
+        @media (max-width:768px) {
+            .hero-slider { flex:0 0 50vh; height:50vh; }
+            .slider-clients-label { display:none; }
+            .nav-links,.iso-badge { display:none; }
+            .hamburger { display:flex; }
+            .prest-grid,.metiers-grid { grid-template-columns:1fr; }
+            .form-row { grid-template-columns:1fr; }
+            .kpis-inner { grid-template-columns:1fr 1fr; }
+            .kpi:nth-child(2){border-right:none} .kpi:nth-child(3){border-right:1px solid rgba(255,255,255,.1)}
+            .footer-grid { grid-template-columns:1fr; }
+            .footer-btm { flex-direction:column; text-align:center; }
+            .vals-grid { grid-template-columns:1fr; }
+            .val:nth-child(5) { grid-column:span 1; }
+            .real-grid { grid-template-columns:1fr 1fr; grid-auto-rows:150px; }
+        }
+        @media (max-width:480px) {
+            .hero-slider { flex:0 0 45vh; height:45vh; }
+            .hero-bottom { min-height:auto; }
+            .hero-ctas,.hero-badges { flex-direction:column; }
+            .btn-g,.btn-o { width:100%; justify-content:center; }
+            .form-wrap { padding:1.5rem; }
+            .real-grid { grid-template-columns:1fr; grid-auto-rows:200px; }
+        }
+
+        /* ===== GALERIE HYDRAULIQUE ===== */
+        .gallery-modal { display:none; position:fixed; inset:0; z-index:2000; align-items:center; justify-content:center; }
+        .gallery-modal.open { display:flex; }
+        .gallery-overlay { position:absolute; inset:0; background:rgba(0,0,0,.88); cursor:pointer; }
+        .gallery-box { position:relative; z-index:1; max-width:840px; width:92vw; background:#0a1a0e; border-radius:12px; padding:2rem 2.5rem 1.75rem; border:1px solid rgba(201,162,39,.2); }
+        .gallery-close-btn { position:absolute; top:.75rem; right:1rem; background:none; border:none; color:rgba(255,255,255,.6); font-size:2.25rem; cursor:pointer; line-height:1; padding:0; transition:color .2s; }
+        .gallery-close-btn:hover { color:var(--au); }
+        .gallery-box-hd { margin-bottom:1.25rem; }
+        .gallery-box-hd h3 { font-family:'Playfair Display',serif; font-size:1.375rem; color:var(--wh); margin-top:.25rem; }
+        .gallery-stage { display:flex; align-items:center; gap:1rem; }
+        .gallery-main-img { flex:1; border-radius:6px; overflow:hidden; background:#000; display:flex; align-items:center; justify-content:center; }
+        .gallery-main-img img { max-width:100%; max-height:52vh; object-fit:contain; display:block; border-radius:6px; }
+        .gallery-arrow { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:var(--wh); font-size:1.75rem; cursor:pointer; padding:.2rem .75rem; border-radius:4px; transition:var(--tr); flex-shrink:0; line-height:1.3; }
+        .gallery-arrow:hover { background:var(--au); color:var(--gk); border-color:var(--au); }
+        .gallery-thumbs { display:flex; gap:.75rem; margin-top:1.25rem; justify-content:center; flex-wrap:wrap; }
+        .gallery-thumb { width:96px; height:72px; object-fit:cover; border-radius:4px; cursor:pointer; opacity:.45; border:2px solid transparent; transition:var(--tr); }
+        .gallery-thumb.active,.gallery-thumb:hover { opacity:1; border-color:var(--au); }
+        .gallery-ctr { text-align:center; color:rgba(255,255,255,.4); font-size:.8rem; margin-top:.75rem; }
+        .metier-title-link { cursor:pointer; text-decoration:none; color:inherit; }
+        .metier-title-link:hover { color:var(--au); transition:color .25s; }
+        .gallery-caption { text-align:center; color:rgba(255,255,255,.75); font-size:.875rem; margin-top:.875rem; font-style:italic; min-height:1.4em; }
+        .metier-icon-ov { display:none; }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav id="nav" role="navigation" aria-label="Navigation principale">
+    <div class="nav-inner">
+        <a href="#accueil" class="logo" aria-label="CEFACL — Accueil">
+            <img src="assets/img_p01_012_223x213.png" alt="Logo CEFACL" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-name">CEFACL</span>
+                <span class="logo-sub">Bureau d'Ingénieur Conseil</span>
+            </div>
+        </a>
+        <ul class="nav-links" role="list">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#nos-metiers">Nos Métiers</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#nos-clients">Nos Clients</a></li>
+            <li><a href="#equipe">Équipe</a></li>
+            <li><a href="#contact" class="nav-cta">Nous Contacter</a></li>
+        </ul>
+        <div class="iso-badge" aria-label="Certifié ISO 9001">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            ISO 9001
+        </div>
+        <button class="hamburger" id="ham" aria-label="Menu mobile" aria-expanded="false" aria-controls="mob">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mob" role="dialog" aria-label="Menu de navigation" aria-modal="true">
+    <a href="#accueil"      onclick="closeMob()">Accueil</a>
+    <a href="#a-propos"     onclick="closeMob()">À propos</a>
+    <a href="#nos-metiers"  onclick="closeMob()">Nos Métiers</a>
+    <a href="#realisations" onclick="closeMob()">Réalisations</a>
+    <a href="#nos-clients"  onclick="closeMob()">Nos Clients</a>
+    <a href="#equipe"       onclick="closeMob()">Équipe</a>
+    <a href="#contact" class="mob-cta" onclick="closeMob()">Nous Contacter</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="accueil" aria-label="Présentation CEFACL">
+
+    <!-- SLIDER : ⅔ haut de la page -->
+    <div class="hero-slider" aria-hidden="true">
+        <div class="hero-slide active"><img src="assets/img_p05_088_625x503.png" alt="Station de traitement d'eau potable" loading="eager"></div>
+        <div class="hero-slide"><img src="assets/img_p05_089_648x506.png" alt="Construction de réservoir hydraulique" loading="eager"></div>
+        <div class="hero-slide"><img src="assets/img_p06_102_628x406.png" alt="Travaux de terrassement routier" loading="lazy"></div>
+        <div class="hero-slide"><img src="assets/img_p06_103_593x412.png" alt="Relevés et topographie routière" loading="lazy"></div>
+        <div class="hero-slide"><img src="assets/img_p06_104_611x404.png" alt="Compactage et mise en œuvre du bitume" loading="lazy"></div>
+        <div class="hero-slide"><img src="assets/img_p07_117_648x436.png" alt="Bâtiment administratif livré" loading="lazy"></div>
+        <div class="hero-slide"><img src="assets/img_p03_078_424x314.png" alt="Passation de marché" loading="lazy"></div>
+        <div class="hero-slide"><img src="assets/img_p09_137_660x439.png" alt="Installation de panneaux solaires" loading="lazy"></div>
+
+        <button class="slider-arrow slider-prev" aria-label="Diapositive précédente">&#8249;</button>
+        <button class="slider-arrow slider-next" aria-label="Diapositive suivante">&#8250;</button>
+        <div class="slider-dots" role="tablist"></div>
+
+        <!-- Logos clients & certifications -->
+        <div class="slider-clients">
+            <span class="slider-clients-label">Ils nous font confiance</span>
+            <div class="slider-clients-scroll">
+                <div class="slider-clients-track">
+                    <img src="assets/img_p01_011_171x173.png" alt="FIDIC">
+                    <img src="assets/img_p01_013_282x246.png" alt="CHA.N.I.E">
+                    <img src="assets/img_p01_014_275x303.png" alt="ISO 9001 Apave">
+                    <img src="assets/img_p11_177_238x206.png" alt="Banque Africaine de Développement">
+                    <img src="assets/img_p11_175_246x205.png" alt="Union Européenne">
+                    <img src="assets/img_p11_179_232x195.png" alt="USAID">
+                    <img src="assets/img_p11_171_237x195.png" alt="AFD">
+                    <img src="assets/img_p11_181_230x196.png" alt="KFW">
+                    <img src="assets/img_p11_183_244x193.png" alt="Millennium Challenge Corporation">
+                    <img src="assets/img_p11_185_304x96.png" alt="AGEROUTE">
+                    <img src="assets/img_p11_155_243x211.png" alt="PACOM">
+                    <img src="assets/img_p11_163_150x150.png" alt="FIRCA">
+                    <!-- duplicate pour boucle sans couture -->
+                    <img src="assets/img_p01_011_171x173.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p01_013_282x246.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p01_014_275x303.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_177_238x206.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_175_246x205.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_179_232x195.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_171_237x195.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_181_230x196.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_183_244x193.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_185_304x96.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_155_243x211.png" alt="" aria-hidden="true">
+                    <img src="assets/img_p11_163_150x150.png" alt="" aria-hidden="true">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEXTE : ⅓ bas de la page, disposition horizontale -->
+    <div class="hero-bottom">
+        <div class="hero-bottom-inner">
+
+            <div class="hb-title">
+                <div class="hero-eye">
+                    <div class="hero-line"></div>
+                    <span>Depuis 1994 — Abidjan, Côte d'Ivoire</span>
+                </div>
+                <h1 class="hero-h1">
+                    L'Excellence Technique<br>au Service du <em>Développement</em>
+                </h1>
+            </div>
+
+            <div class="hb-divider"></div>
+
+            <div class="hb-sub">
+                <p class="hero-sub">
+                    <strong>Bureau d'Ingénieur Conseil</strong> — Études · Travaux · Conseil · Audits<br>
+                    Accompagnement des projets d'infrastructure depuis plus de 30 ans.
+                </p>
+                <div class="hero-badges">
+                    <div class="badge"><span class="badge-dot"></span>Fondé en 1994</div>
+                    <div class="badge"><span class="badge-dot"></span>+100 Réalisations</div>
+                    <div class="badge"><span class="badge-dot"></span>ISO 9001 Certifié</div>
+                    <div class="badge"><span class="badge-dot"></span>Membre FIDIC</div>
+                </div>
+            </div>
+
+            <div class="hb-divider"></div>
+
+            <div class="hb-ctas">
+                <div class="hero-ctas">
+                    <a href="#nos-metiers" class="btn-g">
+                        Découvrir nos métiers
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#contact" class="btn-o">Nous contacter</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ========== À PROPOS ========== -->
+<section id="a-propos" aria-label="À propos de CEFACL">
+    <div class="about-grid">
+        <div class="about-text fi-l">
+            <span class="tag">À propos</span>
+            <h2 class="hl dk" style="margin-bottom:1.5rem">
+                Trois décennies d'expertise<br>au service de l'Afrique
+            </h2>
+            <p class="lead">
+                CEFACL est un Bureau d'Ingénieur Conseil ivoirien fondé en 1994 par M. N'DRI Yao Théodore.
+                Depuis plus de 30 ans, nous accompagnons les acteurs publics et privés dans la conception,
+                le suivi et la réalisation de projets d'infrastructure à fort impact.
+            </p>
+            <p>
+                Notre équipe pluridisciplinaire d'ingénieurs, d'architectes et d'experts sectoriels couvre
+                l'intégralité du cycle de vie des projets — de l'identification à la mise en service —
+                avec une exigence constante de qualité, d'intégrité et de rigueur technique.
+            </p>
+            <p>
+                Certifié ISO 9001 (certificat n°463022), membre FIDIC et CHA.N.I.E, CEFACL est reconnu
+                comme un partenaire de confiance par les institutions nationales et les bailleurs de fonds
+                internationaux.
+            </p>
+
+            <!-- Logos certifications réels -->
+            <div class="certifs-logos">
+                <div class="certif-logo">
+                    <img src="assets/img_p01_011_171x173.png" alt="Logo FIDIC">
+                    <span>FIDIC</span>
+                </div>
+                <div class="certif-logo">
+                    <img src="assets/img_p01_013_282x246.png" alt="Logo CHA.N.I.E">
+                    <span>CHA.N.I.E</span>
+                </div>
+                <div class="certif-logo">
+                    <img src="assets/img_p01_014_275x303.png" alt="Certification ISO 9001 Apave">
+                    <span>ISO 9001</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid fi-r">
+            <div class="stat-card fi d1">
+                <div class="stat-n"><span class="ctr" data-target="30">0</span><sup>+</sup></div>
+                <div class="stat-l">Années d'expérience</div>
+            </div>
+            <div class="stat-card fi d2">
+                <div class="stat-n"><span class="ctr" data-target="100">0</span><sup>+</sup></div>
+                <div class="stat-l">Réalisations</div>
+            </div>
+            <div class="stat-card fi d3">
+                <div class="stat-n"><span class="ctr" data-target="28">0</span><sup>+</sup></div>
+                <div class="stat-l">Communes servies</div>
+            </div>
+            <div class="stat-card fi d4">
+                <div class="stat-n"><span class="ctr" data-target="6">0</span></div>
+                <div class="stat-l">Domaines d'expertise</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PRESTATIONS ========== -->
+<section id="prestations" aria-label="Nos prestations">
+    <div class="sec-hd fi">
+        <span class="tag">Nos Prestations</span>
+        <h2 class="hl dk">Un accompagnement complet,<br>de l'étude à la réalisation</h2>
+        <p>CEFACL intervient à chaque étape du cycle de vie de vos projets d'infrastructure,
+        avec des équipes spécialisées et des méthodes éprouvées.</p>
+    </div>
+    <div class="prest-grid">
+        <!-- Carte 1 -->
+        <div class="prest-card fi d1">
+            <div class="prest-photo">
+                <img src="assets/img_p03_079_424x316.png" alt="Ingénieur sur site" loading="lazy">
+                <div class="prest-photo-overlay"></div>
+            </div>
+            <div class="prest-body">
+                <div class="prest-icon-small">
+                    <svg viewBox="0 0 24 24"><path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+                </div>
+                <h3>Études Techniques</h3>
+                <p>Analyses approfondies et études pluridisciplinaires pour sécuriser la conception et la faisabilité de vos projets.</p>
+                <ul class="prest-list">
+                    <li>Identification et faisabilité de projets</li>
+                    <li>Études d'avant-projet sommaire et détaillé</li>
+                    <li>Études d'impact environnemental (EIE/EIES)</li>
+                    <li>Études financières et économiques</li>
+                    <li>Avant-projets détaillés (APD/DCE)</li>
+                </ul>
+            </div>
+        </div>
+        <!-- Carte 2 -->
+        <div class="prest-card fi d2">
+            <div class="prest-photo">
+                <img src="assets/img_p03_077_406x308.png" alt="Équipe sur chantier" loading="lazy">
+                <div class="prest-photo-overlay"></div>
+            </div>
+            <div class="prest-body">
+                <div class="prest-icon-small">
+                    <svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <h3>Direction des Travaux</h3>
+                <p>Supervision rigoureuse des chantiers pour garantir la conformité technique, les délais et la qualité des ouvrages.</p>
+                <ul class="prest-list">
+                    <li>Contrôle et suivi de travaux (OPC)</li>
+                    <li>Direction et supervision de chantier</li>
+                    <li>Assistance à la maîtrise d'ouvrage</li>
+                    <li>Assistance à l'exploitation des ouvrages</li>
+                    <li>Missions de surveillance et d'audit technique</li>
+                </ul>
+            </div>
+        </div>
+        <!-- Carte 3 -->
+        <div class="prest-card fi d3">
+            <div class="prest-photo">
+                <img src="assets/img_p03_078_424x314.png" alt="Signature de marché" loading="lazy">
+                <div class="prest-photo-overlay"></div>
+            </div>
+            <div class="prest-body">
+                <div class="prest-icon-small">
+                    <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <h3>Passation des Marchés</h3>
+                <p>Expertise complète dans la préparation et la gestion des appels d'offres, de la rédaction à l'attribution.</p>
+                <ul class="prest-list">
+                    <li>Rédaction des Dossiers d'Appel d'Offres (DAO)</li>
+                    <li>Analyse et évaluation des offres</li>
+                    <li>Rédaction de marchés de travaux</li>
+                    <li>Conseil en procurement international</li>
+                    <li>Conformité aux normes bailleurs (BAD, BM, UE)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== RÉALISATIONS ========== -->
+<section id="realisations" aria-label="Nos réalisations">
+    <div class="sec-hd fi">
+        <span class="tag" style="color:var(--au)">Nos Réalisations</span>
+        <h2 class="hl lh">Des projets concrets,<br>un impact durable</h2>
+        <p>Un aperçu de nos chantiers et projets réalisés à travers la Côte d'Ivoire depuis 30 ans.</p>
+    </div>
+    <div class="real-grid">
+        <div class="real-item tall fi d1">
+            <img src="assets/img_p06_102_628x406.png" alt="Nivellement route en latérite" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Routes &amp; Transport</span>
+                <div class="real-cap-title">Travaux de terrassement et nivellement</div>
+            </div>
+        </div>
+        <div class="real-item fi d2">
+            <img src="assets/img_p06_104_611x404.png" alt="Bitumage de route" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Routes &amp; Transport</span>
+                <div class="real-cap-title">Compactage et mise en œuvre du bitume</div>
+            </div>
+        </div>
+        <div class="real-item fi d3">
+            <img src="assets/img_p05_088_625x503.png" alt="Station de traitement d'eau vue aérienne" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Hydraulique</span>
+                <div class="real-cap-title">Station de traitement d'eau potable</div>
+            </div>
+        </div>
+        <div class="real-item wide fi d4">
+            <img src="assets/img_p06_105_631x482.png" alt="Construction ouvrage d'art" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Ouvrages d'Art</span>
+                <div class="real-cap-title">Construction de pont sur cours d'eau</div>
+            </div>
+        </div>
+        <div class="real-item fi d3">
+            <img src="assets/img_p07_117_648x436.png" alt="Bâtiment administratif livré" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Bâtiments</span>
+                <div class="real-cap-title">Bâtiment administratif livré</div>
+            </div>
+        </div>
+        <div class="real-item fi d4">
+            <img src="assets/img_p09_135_665x442.png" alt="Électrification rurale solaire" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">SIG &amp; Énergie</span>
+                <div class="real-cap-title">Électrification rurale par énergie solaire</div>
+            </div>
+        </div>
+        <div class="real-item fi d5">
+            <img src="assets/img_p05_087_652x511.png" alt="Réservoirs station hydraulique" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Hydraulique</span>
+                <div class="real-cap-title">Réservoirs et équipements hydrauliques</div>
+            </div>
+        </div>
+        <div class="real-item fi d6">
+            <img src="assets/img_p07_116_653x429.png" alt="Inspection chantier bâtiment" loading="lazy">
+            <div class="real-cap">
+                <span class="real-cap-tag">Bâtiments</span>
+                <div class="real-cap-title">Suivi de chantier — inspection en cours</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MÉTIERS ========== -->
+<section id="nos-metiers" aria-label="Nos domaines d'expertise">
+    <div class="sec-hd fi">
+        <span class="tag" style="color:var(--au)">Nos Métiers</span>
+        <h2 class="hl lh">Six domaines d'expertise<br>pour vos projets</h2>
+        <p>De l'hydraulique aux bâtiments, des routes à l'environnement — CEFACL couvre l'ensemble
+        des secteurs de l'ingénierie du développement.</p>
+    </div>
+    <div class="metiers-grid">
+
+        <div class="metier-card fi d1">
+            <div class="metier-photo" style="cursor:pointer" onclick="openGallery('hydraulique')">
+                <img src="assets/img_p05_087_652x511.png" alt="Installation hydraulique" loading="lazy">
+            </div>
+            <div class="metier-body">
+                <h3><span class="metier-title-link" onclick="openGallery('hydraulique')" role="button" tabindex="0">Hydraulique &amp; Aménagement</span></h3>
+                <p>Eau potable, hydraulique hydro-agricole, irrigation, assainissement urbain et rural, voiries et réseaux divers (VRD).</p>
+                <a href="#" onclick="openGallery('hydraulique'); return false;" class="metier-lnk">En savoir plus</a>
+            </div>
+        </div>
+
+        <div class="metier-card fi d2">
+            <div class="metier-photo" style="cursor:pointer" onclick="openGallery('routes')">
+                <img src="assets/img_p06_104_611x404.png" alt="Travaux routiers" loading="lazy">
+            </div>
+            <div class="metier-body">
+                <h3><span class="metier-title-link" onclick="openGallery('routes')" role="button" tabindex="0">Routes &amp; Transport</span></h3>
+                <p>Conception d'autoroutes et routes secondaires, ouvrages d'art, enquêtes routières, comptages de trafic, études de mobilité.</p>
+                <a href="#" onclick="openGallery('routes'); return false;" class="metier-lnk">En savoir plus</a>
+            </div>
+        </div>
+
+        <div class="metier-card fi d3">
+            <div class="metier-photo" style="cursor:pointer" onclick="openGallery('batiments')">
+                <img src="assets/img_p07_116_653x429.png" alt="Construction bâtiment" loading="lazy">
+            </div>
+            <div class="metier-body">
+                <h3><span class="metier-title-link" onclick="openGallery('batiments')" role="button" tabindex="0">Bâtiments &amp; Urbanisme</span></h3>
+                <p>Immeubles de grande hauteur (IGH), bâtiments courants, études architecturales, aménagements urbains.</p>
+                <a href="#" onclick="openGallery('batiments'); return false;" class="metier-lnk">En savoir plus</a>
+            </div>
+        </div>
+
+        <div class="metier-card fi d4">
+            <div class="metier-photo" style="cursor:pointer" onclick="openGallery('environnement')">
+                <img src="assets/img_p08_125_629x442.png" alt="Étude environnementale terrain" loading="lazy">
+            </div>
+            <div class="metier-body">
+                <h3><span class="metier-title-link" onclick="openGallery('environnement')" role="button" tabindex="0">Environnement</span></h3>
+                <p>Études d'impact environnemental et social, études socio-économiques, gestion des déchets, aires protégées.</p>
+                <a href="#" onclick="openGallery('environnement'); return false;" class="metier-lnk">En savoir plus</a>
+            </div>
+        </div>
+
+        <div class="metier-card fi d5">
+            <div class="metier-photo" style="cursor:pointer" onclick="openGallery('energie')">
+                <img src="assets/img_p09_135_665x442.png" alt="Éclairage solaire rural" loading="lazy">
+            </div>
+            <div class="metier-body">
+                <h3><span class="metier-title-link" onclick="openGallery('energie')" role="button" tabindex="0">SIG &amp; Énergie</span></h3>
+                <p>Électrification rurale, énergies renouvelables, cartographies SIG, réseaux MT/BT, études d'électrification solaire.</p>
+                <a href="#" onclick="openGallery('energie'); return false;" class="metier-lnk">En savoir plus</a>
+            </div>
+        </div>
+
+        <div class="metier-card fi d6">
+            <div class="metier-photo" style="cursor:pointer" onclick="openGallery('assistance')">
+                <img src="assets/img_p03_077_406x308.png" alt="Réunion d'équipe chantier" loading="lazy">
+            </div>
+            <div class="metier-body">
+                <h3><span class="metier-title-link" onclick="openGallery('assistance')" role="button" tabindex="0">Assistance &amp; Conseil</span></h3>
+                <p>Maîtrise d'ouvrage déléguée, ingénierie sociale, appui technique et institutionnel aux collectivités et ministères.</p>
+                <a href="#" onclick="openGallery('assistance'); return false;" class="metier-lnk">En savoir plus</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ========== CLIENTS ========== -->
+<section id="nos-clients" aria-label="Nos clients et partenaires">
+    <div class="clients-hd fi">
+        <span class="tag">Nos Clients</span>
+        <h2 class="hl lh">La confiance des institutions,<br>l'expérience du terrain</h2>
+        <p>Depuis 30 ans, CEFACL accompagne les plus grandes institutions nationales et internationales dans leurs projets de développement.</p>
+    </div>
+    <div class="clients-grid">
+        <div class="client-group fi d1">
+            <h3>Ministères de tutelle</h3>
+            <ul class="client-list">
+                <li>Ministère de l'Agriculture et du Développement Rural</li>
+                <li>Ministère de la Santé et de l'Hygiène Publique</li>
+                <li>Ministère de la Construction et de l'Urbanisme</li>
+                <li>Ministère des Infrastructures Économiques</li>
+                <li>Ministère de l'Environnement et des Forêts</li>
+                <li>Ministère de l'Enseignement Technique et de la Formation Professionnelle</li>
+            </ul>
+        </div>
+        <div class="client-group fi d2">
+            <h3>Bailleurs de fonds &amp; projets</h3>
+            <div class="client-tags">
+                <span class="client-tag">Banque Africaine de Développement</span>
+                <span class="client-tag">Union Européenne</span>
+                <span class="client-tag">USAID</span>
+                <span class="client-tag">AFD / C2D</span>
+                <span class="client-tag">KFW</span>
+                <span class="client-tag">Millennium Challenge Corp.</span>
+                <span class="client-tag">PACOM</span><span class="client-tag">PASEF</span>
+                <span class="client-tag">PU-UR</span><span class="client-tag">PUAEB</span>
+                <span class="client-tag">FIRCA</span><span class="client-tag">PRICI</span>
+                <span class="client-tag">PAIA-ID</span><span class="client-tag">CI-PAST</span>
+            </div>
+        </div>
+        <div class="client-group fi d3">
+            <h3>Sociétés d'État &amp; agences</h3>
+            <div class="client-tags">
+                <span class="client-tag">AGEROUTE</span><span class="client-tag">OIPR</span>
+                <span class="client-tag">ONEP</span><span class="client-tag">ONAD</span>
+                <span class="client-tag">BNETD</span><span class="client-tag">REMU</span>
+            </div>
+        </div>
+        <div class="client-group fi d4">
+            <h3>Collectivités territoriales</h3>
+            <ul class="client-list">
+                <li>Plus de 28 communes de Côte d'Ivoire</li>
+                <li>District de Yamoussoukro</li>
+                <li>Conseil Général de Toumodi</li>
+                <li>Conseil Général de Jacqueville</li>
+                <li>Conseil Général de Daoukro</li>
+            </ul>
+        </div>
+    </div>
+    <p class="clients-note fi">
+        "Plus de 28 communes, le District de Yamoussoukro, ainsi que les Conseils Généraux de Toumodi,
+        Jacqueville et Daoukro nous font confiance pour leurs projets d'infrastructure."
+    </p>
+</section>
+
+<!-- ========== KPIs ========== -->
+<section id="kpis" aria-label="Chiffres clés">
+    <div class="kpis-inner">
+        <div class="kpi fi d1"><div class="kpi-n">1994</div><div class="kpi-l">Année de fondation</div></div>
+        <div class="kpi fi d2"><div class="kpi-n"><span class="ctr-k" data-target="100">0</span>+</div><div class="kpi-l">Réalisations</div></div>
+        <div class="kpi fi d3"><div class="kpi-n">ISO 9001</div><div class="kpi-l">Certifié · N°463022</div></div>
+        <div class="kpi fi d4"><div class="kpi-n">6</div><div class="kpi-l">Secteurs d'activité</div></div>
+    </div>
+</section>
+
+<!-- ========== ÉQUIPE ========== -->
+<section id="equipe" aria-label="Notre équipe et nos valeurs">
+    <div class="equipe-grid">
+        <div class="equipe-text fi-l">
+            <span class="tag">Notre Équipe</span>
+            <h2 class="hl dk" style="margin-bottom:1.5rem">Des experts engagés,<br>une équipe soudée</h2>
+            <p class="lead">CEFACL, c'est avant tout une équipe pluridisciplinaire d'ingénieurs, d'architectes, d'économistes et de spécialistes de l'environnement.</p>
+            <p>Nos collaborateurs sont sélectionnés pour leur maîtrise technique, leur capacité à travailler sous contraintes et leur engagement envers l'excellence. Qu'il s'agisse d'un projet d'eau potable en zone rurale ou d'une autoroute urbaine, nous mobilisons les compétences adaptées.</p>
+            <p>Sous la direction de M. N'DRI Yao Théodore, Directeur Général, CEFACL maintient un haut niveau d'exigence fondé sur cinq valeurs fondamentales.</p>
+            <div class="join-box">
+                <p>Vous êtes un professionnel de l'ingénierie ?</p>
+                <p>CEFACL recrute régulièrement des talents dans ses domaines d'expertise.</p>
+                <a href="#contact" class="btn-g" style="font-size:.85rem;padding:.625rem 1.25rem">Nous rejoindre</a>
+            </div>
+        </div>
+        <div class="vals-grid fi-r">
+            <div class="val"><div class="val-icon">🎯</div><div class="val-name">Talent</div><div class="val-desc">Des compétences techniques de haut niveau, constamment développées au service de nos clients.</div></div>
+            <div class="val"><div class="val-icon">📚</div><div class="val-name">Connaissance</div><div class="val-desc">Une veille permanente sur les meilleures pratiques internationales d'ingénierie.</div></div>
+            <div class="val"><div class="val-icon">🏆</div><div class="val-name">Expérience</div><div class="val-desc">30 ans de projets terrain dans des contextes variés, en Côte d'Ivoire et en Afrique.</div></div>
+            <div class="val"><div class="val-icon">⚖️</div><div class="val-name">Intégrité</div><div class="val-desc">Une éthique sans compromis dans la conduite de nos missions et l'utilisation des ressources.</div></div>
+            <div class="val"><div class="val-icon">💪</div><div class="val-name">Dévouement</div><div class="val-desc">Un engagement total envers la réussite de chaque projet, quelle que soit sa complexité ou son envergure.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" aria-label="Nous contacter">
+    <div class="contact-grid">
+        <div class="fi-l">
+            <span class="tag">Contact</span>
+            <h2 class="hl dk" style="margin-bottom:1rem">Parlons de<br>votre projet</h2>
+            <div class="contact-info">
+                <p>Notre équipe est disponible pour étudier vos besoins et vous proposer une approche adaptée à votre projet d'infrastructure.</p>
+                <div class="contact-details">
+                    <div class="c-item">
+                        <div class="c-icon" aria-hidden="true">📍</div>
+                        <div>
+                            <span class="c-lbl">Adresse</span>
+                            <div class="c-val">Riviera Bonoumin, Abidjan – Cocody<br><small style="color:#999">(Non loin du feu Abidjan MALL)</small><br>08 BP 1470 Abidjan 08, Côte d'Ivoire</div>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <div class="c-icon" aria-hidden="true">📞</div>
+                        <div>
+                            <span class="c-lbl">Téléphone</span>
+                            <div class="c-val">
+                                <a href="tel:+2252722231683">(+225) 27 22 23 16 83</a><br>
+                                <a href="tel:+2250707838544">(+225) 07 07 83 85 44</a><br>
+                                <a href="tel:+2250707099534">(+225) 07 07 09 95 34</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="c-item">
+                        <div class="c-icon" aria-hidden="true">✉️</div>
+                        <div><span class="c-lbl">Email</span><div class="c-val"><a href="mailto:infos@cefacl.com">infos@cefacl.com</a></div></div>
+                    </div>
+                    <div class="c-item">
+                        <div class="c-icon" aria-hidden="true">🌐</div>
+                        <div><span class="c-lbl">Site web</span><div class="c-val">www.cefacl.com</div></div>
+                    </div>
+                </div>
+                <div class="map-wrap">
+                    <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.9900%2C5.3450%2C-3.9300%2C5.3850&layer=mapnik&marker=5.3665%2C-3.9600" title="Localisation CEFACL" loading="lazy" aria-label="Carte CEFACL"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-wrap fi-r">
+            <h3>Envoyez-nous un message</h3>
+            <div class="form-ok" id="form-ok">
+                <div class="form-ok-icon">✅</div>
+                <h4>Message envoyé !</h4>
+                <p>Nous vous répondrons dans les plus brefs délais.</p>
+            </div>
+            <form id="cform" novalidate>
+                <div class="form-row">
+                    <div class="fg">
+                        <label for="fn">Prénom &amp; Nom *</label>
+                        <input type="text" id="fn" name="name" placeholder="Jean Dupont" autocomplete="name" required aria-required="true">
+                        <span class="err-msg" id="fn-e">Veuillez saisir votre nom.</span>
+                    </div>
+                    <div class="fg">
+                        <label for="fe">Email *</label>
+                        <input type="email" id="fe" name="email" placeholder="jean@exemple.com" autocomplete="email" required aria-required="true">
+                        <span class="err-msg" id="fe-e">Veuillez saisir un email valide.</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="fg">
+                        <label for="ft">Téléphone</label>
+                        <input type="tel" id="ft" name="phone" placeholder="+225 XX XX XX XX XX" autocomplete="tel">
+                    </div>
+                    <div class="fg">
+                        <label for="fo">Objet</label>
+                        <select id="fo" name="objet">
+                            <option value="">Sélectionner...</option>
+                            <option>Études techniques</option><option>Direction de travaux</option>
+                            <option>Passation de marchés</option><option>Hydraulique &amp; eau</option>
+                            <option>Routes &amp; transport</option><option>Bâtiments</option>
+                            <option>Environnement</option><option>SIG &amp; Énergie</option>
+                            <option>Assistance &amp; Conseil</option><option>Autre demande</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fg">
+                    <label for="fm">Message *</label>
+                    <textarea id="fm" name="message" placeholder="Décrivez votre projet ou votre demande..." required aria-required="true"></textarea>
+                    <span class="err-msg" id="fm-e">Veuillez saisir votre message (min. 10 caractères).</span>
+                </div>
+                <button type="submit" class="btn-send">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                    Envoyer le message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer role="contentinfo">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#accueil" class="logo" aria-label="CEFACL" style="margin-bottom:1.25rem;display:inline-flex">
+                <img src="assets/img_p01_012_223x213.png" alt="Logo CEFACL" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-name">CEFACL</span>
+                    <span class="logo-sub">Bureau d'Ingénieur Conseil</span>
+                </div>
+            </a>
+            <p>Bureau d'Ingénieur Conseil certifié ISO 9001, membre FIDIC et CHA.N.I.E. Plus de 30 ans d'expertise en Côte d'Ivoire au service des projets d'infrastructure et de développement.</p>
+            <div class="footer-certifs">
+                <span class="fcertif">ISO 9001</span>
+                <span class="fcertif">FIDIC</span>
+                <span class="fcertif">CHA.N.I.E</span>
+                <span class="fcertif">BET-08/2008</span>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul class="footer-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#a-propos">À propos</a></li>
+                <li><a href="#prestations">Prestations</a></li>
+                <li><a href="#realisations">Réalisations</a></li>
+                <li><a href="#nos-metiers">Nos Métiers</a></li>
+                <li><a href="#nos-clients">Nos Clients</a></li>
+                <li><a href="#equipe">Équipe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Secteurs</h4>
+            <ul class="footer-links">
+                <li><a href="#nos-metiers">Hydraulique &amp; Aménagement</a></li>
+                <li><a href="#nos-metiers">Routes &amp; Transport</a></li>
+                <li><a href="#nos-metiers">Bâtiments &amp; Urbanisme</a></li>
+                <li><a href="#nos-metiers">Environnement</a></li>
+                <li><a href="#nos-metiers">SIG &amp; Énergie</a></li>
+                <li><a href="#nos-metiers">Assistance &amp; Conseil</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Coordonnées</h4>
+            <div class="fci"><span>Adresse</span><p>Riviera Bonoumin,<br>Abidjan – Cocody</p></div>
+            <div class="fci"><span>Téléphone</span><p>27 22 23 16 83</p></div>
+            <div class="fci"><span>Email</span><a href="mailto:infos@cefacl.com">infos@cefacl.com</a></div>
+        </div>
+    </div>
+    <div class="footer-btm">
+        <span>© 2024 CEFACL S.A.R.L. U — Tous droits réservés · Capital 1 000 000 FCFA</span>
+        <span>Direction Générale : N'DRI Yao Théodore</span>
+        <em>Abidjan, Côte d'Ivoire</em>
+    </div>
+</footer>
+
+<!-- ===== GALERIE MÉTIERS ===== -->
+<div id="gallery-modal" class="gallery-modal" role="dialog" aria-modal="true" aria-label="Galerie de réalisations">
+    <div class="gallery-overlay" onclick="closeGallery()"></div>
+    <div class="gallery-box">
+        <button class="gallery-close-btn" onclick="closeGallery()" aria-label="Fermer">×</button>
+        <div class="gallery-box-hd">
+            <span class="tag" style="color:var(--au)">Nos Réalisations</span>
+            <h3 id="gallery-title"></h3>
+        </div>
+        <div class="gallery-stage">
+            <button class="gallery-arrow" onclick="galleryNav(-1)" aria-label="Image précédente">&#8249;</button>
+            <div class="gallery-main-img">
+                <img id="gallery-img" src="" alt="">
+            </div>
+            <button class="gallery-arrow" onclick="galleryNav(1)" aria-label="Image suivante">&#8250;</button>
+        </div>
+        <p class="gallery-caption" id="gallery-caption"></p>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        <div class="gallery-ctr"><span id="gallery-cur">1</span> / <span id="gallery-total">1</span></div>
+    </div>
+</div>
+
+<button id="top-btn" aria-label="Retour en haut de page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+    // --- NAV ---
+    const nav = document.getElementById('nav');
+    const topBtn = document.getElementById('top-btn');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 80);
+        topBtn.classList.toggle('show', window.scrollY > 400);
+    }, { passive: true });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // --- MOBILE MENU ---
+    const ham = document.getElementById('ham');
+    const mob = document.getElementById('mob');
+    ham.addEventListener('click', () => {
+        const open = ham.classList.toggle('open');
+        mob.classList.toggle('open', open);
+        ham.setAttribute('aria-expanded', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    });
+    function closeMob() {
+        ham.classList.remove('open'); mob.classList.remove('open');
+        ham.setAttribute('aria-expanded','false'); document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMob(); });
+
+    // --- INTERSECTION OBSERVER ---
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -80px 0px', threshold: 0.08 });
+    document.querySelectorAll('.fi, .fi-l, .fi-r').forEach(el => io.observe(el));
+
+    // --- COUNTERS ---
+    function animCount(el, target, dur = 1800) {
+        let start = null;
+        (function step(ts) {
+            if (!start) start = ts;
+            const p = Math.min((ts - start) / dur, 1);
+            el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+            if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+        })(performance.now());
+    }
+    const cio = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { animCount(e.target, +e.target.dataset.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.ctr, .ctr-k').forEach(el => cio.observe(el));
+
+    // --- FORM ---
+    const form = document.getElementById('cform');
+    const formOk = document.getElementById('form-ok');
+    const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    function setErr(id, errId, bad) {
+        document.getElementById(id).classList.toggle('err', bad);
+        document.getElementById(errId).classList.toggle('show', bad);
+        return !bad;
+    }
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const ok = setErr('fn','fn-e', document.getElementById('fn').value.trim().length < 2)
+                 & setErr('fe','fe-e', !isEmail(document.getElementById('fe').value.trim()))
+                 & setErr('fm','fm-e', document.getElementById('fm').value.trim().length < 10);
+        if (ok) {
+            const btn = form.querySelector('.btn-send');
+            btn.textContent = 'Envoi en cours…'; btn.disabled = true;
+            setTimeout(() => { form.style.display = 'none'; formOk.classList.add('show'); }, 1200);
+        }
+    });
+    ['fn','fe','fm'].forEach(id => {
+        document.getElementById(id).addEventListener('blur', function() {
+            if (id==='fn') setErr('fn','fn-e', this.value.trim().length < 2);
+            if (id==='fe') setErr('fe','fe-e', !isEmail(this.value.trim()));
+            if (id==='fm') setErr('fm','fm-e', this.value.trim().length < 10);
+        });
+    });
+
+    // --- GALERIES MÉTIERS ---
+    const galleriesData = {
+        hydraulique: {
+            title: 'Hydraulique & Aménagement',
+            images: [
+                { src: 'assets/img_p05_087_652x511.png', caption: 'Réservoirs et équipements hydrauliques' },
+                { src: 'assets/img_p05_088_625x503.png', caption: 'Station de traitement d\'eau potable' },
+                { src: 'assets/img_p05_089_648x506.png', caption: 'Construction de réservoir hydraulique' }
+            ]
+        },
+        routes: {
+            title: 'Routes & Transport',
+            images: [
+                { src: 'assets/img_p06_102_628x406.png', caption: 'Travaux de terrassement' },
+                { src: 'assets/img_p06_103_593x412.png', caption: 'Relevés et topographie routière' },
+                { src: 'assets/img_p06_104_611x404.png', caption: 'Mise en œuvre du bitume' },
+                { src: 'assets/img_p06_105_631x482.png', caption: 'Construction d\'ouvrage d\'art' },
+                { src: 'assets/img_p06_106_646x483.png', caption: 'Assainissement et drainage routier' }
+            ]
+        },
+        batiments: {
+            title: 'Bâtiments & Urbanisme',
+            images: [
+                { src: 'assets/img_p07_115_655x432.png', caption: 'Maquette architecturale 3D' },
+                { src: 'assets/img_p07_116_653x429.png', caption: 'Supervision de chantier' },
+                { src: 'assets/img_p07_117_648x436.png', caption: 'Bâtiment administratif livré' },
+                { src: 'assets/img_p07_118_666x427.png', caption: 'Bâtiment industriel' },
+                { src: 'assets/img_p07_119_632x429.png', caption: 'Bâtiment résidentiel' },
+                { src: 'assets/img_p07_120_647x428.png', caption: 'Rendu architectural d\'immeuble' }
+            ]
+        },
+        environnement: {
+            title: 'Environnement',
+            images: [
+                { src: 'assets/img_p08_125_629x442.png', caption: 'Étude terrain — diagnostic environnemental' },
+                { src: 'assets/img_p08_126_624x438.png', caption: 'Faune et biodiversité' },
+                { src: 'assets/img_p08_127_630x442.png', caption: 'Gestion des déchets solides' },
+                { src: 'assets/img_p08_128_621x442.png', caption: 'Étude hydrologique et sociale' },
+                { src: 'assets/img_p08_129_606x443.png', caption: 'Aménagement et électrification rurale' }
+            ]
+        },
+        energie: {
+            title: 'SIG & Énergie',
+            images: [
+                { src: 'assets/img_p09_134_664x440.png', caption: 'Cartographie SIG — étude de tracé' },
+                { src: 'assets/img_p09_135_665x442.png', caption: 'Éclairage solaire rural' },
+                { src: 'assets/img_p09_136_658x443.png', caption: 'Réseau électrique MT/BT' },
+                { src: 'assets/img_p09_137_660x439.png', caption: 'Installation de panneaux solaires' }
+            ]
+        },
+        assistance: {
+            title: 'Assistance & Conseil',
+            images: [
+                { src: 'assets/img_p03_077_406x308.png', caption: 'Inspection de chantier' },
+                { src: 'assets/img_p03_078_424x314.png', caption: 'Passation de marché' },
+                { src: 'assets/img_p03_079_424x316.png', caption: 'Réunion de coordination d\'équipe' },
+                { src: 'assets/img_p03_080_410x305.png', caption: 'Analyse et rapport technique' }
+            ]
+        }
+    };
+    let currentGallery = null;
+    let galleryCur = 0;
+    function openGallery(key) {
+        currentGallery = galleriesData[key];
+        document.getElementById('gallery-title').textContent = currentGallery.title;
+        document.getElementById('gallery-total').textContent = currentGallery.images.length;
+        const thumbsEl = document.getElementById('gallery-thumbs');
+        thumbsEl.innerHTML = '';
+        currentGallery.images.forEach((img, i) => {
+            const t = document.createElement('img');
+            t.src = img.src; t.alt = 'Miniature ' + (i + 1);
+            t.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
+            t.onclick = () => setGalleryImg(i);
+            thumbsEl.appendChild(t);
+        });
+        setGalleryImg(0);
+        document.getElementById('gallery-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeGallery() {
+        document.getElementById('gallery-modal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function setGalleryImg(idx) {
+        galleryCur = idx;
+        const data = currentGallery.images[idx];
+        document.getElementById('gallery-img').src = data.src;
+        document.getElementById('gallery-img').alt = data.caption;
+        document.getElementById('gallery-caption').textContent = data.caption;
+        document.getElementById('gallery-cur').textContent = idx + 1;
+        document.querySelectorAll('#gallery-thumbs .gallery-thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+    }
+    function galleryNav(dir) {
+        setGalleryImg((galleryCur + dir + currentGallery.images.length) % currentGallery.images.length);
+    }
+    document.addEventListener('keydown', e => {
+        if (document.getElementById('gallery-modal').classList.contains('open')) {
+            if (e.key === 'ArrowLeft') galleryNav(-1);
+            if (e.key === 'ArrowRight') galleryNav(1);
+            if (e.key === 'Escape') closeGallery();
+        }
+    });
+
+    // --- HERO SLIDER ---
+    (function() {
+        const slides = document.querySelectorAll('.hero-slide');
+        const dotsWrap = document.querySelector('.slider-dots');
+        if (!slides.length || !dotsWrap) return;
+        let current = 0, timer;
+
+        slides.forEach(function(_, i) {
+            const d = document.createElement('button');
+            d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+            d.setAttribute('aria-label', 'Diapositive ' + (i + 1));
+            d.addEventListener('click', function() { goTo(i); resetTimer(); });
+            dotsWrap.appendChild(d);
+        });
+
+        function getDots() { return dotsWrap.querySelectorAll('.slider-dot'); }
+
+        function goTo(n) {
+            slides[current].classList.remove('active');
+            getDots()[current].classList.remove('active');
+            current = (n + slides.length) % slides.length;
+            slides[current].classList.add('active');
+            getDots()[current].classList.add('active');
+        }
+
+        function startTimer() { timer = setInterval(function() { goTo(current + 1); }, 5000); }
+        function resetTimer() { clearInterval(timer); startTimer(); }
+
+        document.querySelector('.slider-prev').addEventListener('click', function() { goTo(current - 1); resetTimer(); });
+        document.querySelector('.slider-next').addEventListener('click', function() { goTo(current + 1); resetTimer(); });
+
+        const sliderEl = document.querySelector('.hero-slider');
+        sliderEl.addEventListener('mouseenter', function() { clearInterval(timer); });
+        sliderEl.addEventListener('mouseleave', startTimer);
+
+        document.addEventListener('keydown', function(e) {
+            if (window.scrollY < window.innerHeight / 2) {
+                if (e.key === 'ArrowLeft') { goTo(current - 1); resetTimer(); }
+                if (e.key === 'ArrowRight') { goTo(current + 1); resetTimer(); }
+            }
+        });
+
+        startTimer();
+    })();
+
+    // --- SMOOTH SCROLL ---
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' }); }
+        });
+    });
+
+    // --- ACTIVE NAV ---
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+        links.forEach(l => { l.style.color = l.getAttribute('href') === '#' + cur ? 'var(--au)' : ''; });
+    }, { passive: true });
+</script>
+</body>
+</html>

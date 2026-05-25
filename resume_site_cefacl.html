@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Résumé du site web — CEFACL</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --green-dark: #1a4a2e;
+    --green-mid:  #2e6e42;
+    --gold:       #c9a227;
+    --text:       #2d2d2d;
+    --muted:      #555;
+    --light:      #f5f3ef;
+    --border:     #e0dbd2;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5pt;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.65;
+  }
+
+  /* ===== PAGE ===== */
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5cm 2cm;
+  }
+
+  /* ===== HEADER ===== */
+  .doc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--green-dark);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+  .doc-header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1.1;
+  }
+  .doc-header-left h1 span { color: var(--gold); }
+  .doc-header-left .subtitle {
+    font-size: 9pt;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .35rem;
+  }
+  .doc-header-right {
+    text-align: right;
+    font-size: 8.5pt;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+  .doc-header-right strong { color: var(--text); }
+
+  /* ===== INTRO ===== */
+  .intro-box {
+    background: var(--green-dark);
+    color: #fff;
+    border-radius: 6px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .intro-box .icon { font-size: 1.5rem; flex-shrink: 0; margin-top: .1rem; }
+  .intro-box p { font-size: 9.5pt; line-height: 1.7; color: rgba(255,255,255,.9); }
+  .intro-box p strong { color: #fff; }
+
+  /* ===== SECTION ===== */
+  .section { margin-bottom: 1.75rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: .75rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .section-title .num {
+    background: var(--green-dark);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: .15rem .5rem;
+    border-radius: 3px;
+  }
+
+  /* ===== SUBSECTION ===== */
+  .sub { margin-bottom: .9rem; }
+  .sub-title {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .3rem;
+  }
+  .sub p { font-size: 9.5pt; color: var(--muted); margin-bottom: .3rem; }
+
+  /* ===== GRID 2 COL ===== */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .5rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; margin-top: .5rem; }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--light);
+    border-radius: 5px;
+    padding: .75rem 1rem;
+    border-left: 3px solid var(--gold);
+  }
+  .card .card-title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: .25rem;
+  }
+  .card p, .card li { font-size: 8.5pt; color: var(--muted); line-height: 1.6; }
+  .card ul { padding-left: 1rem; }
+  .card ul li { margin-bottom: .1rem; }
+
+  /* ===== STAT ROW ===== */
+  .stats-row {
+    display: flex;
+    gap: .75rem;
+    margin-top: .6rem;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--green-dark);
+    color: #fff;
+    border-radius: 30px;
+    padding: .3rem .9rem;
+    font-size: 8.5pt;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .stat-pill span { color: var(--gold); }
+
+  /* ===== TAG LIST ===== */
+  .tag-list { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+  .tag-item {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 8pt;
+    padding: .2rem .65rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ===== CONTACT GRID ===== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .5rem; }
+  .c-item { display: flex; gap: .5rem; align-items: flex-start; font-size: 9pt; }
+  .c-icon { font-size: 1rem; flex-shrink: 0; }
+  .c-label { font-weight: 600; color: var(--green-dark); display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; }
+  .c-val { color: var(--muted); }
+
+  /* ===== FOOTER ===== */
+  .doc-footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt;
+    color: #aaa;
+  }
+  .doc-footer strong { color: var(--gold); }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight {
+    background: #fdf9f0;
+    border: 1px solid #e8d9a0;
+    border-radius: 5px;
+    padding: .7rem 1rem;
+    margin-top: .6rem;
+    font-size: 9pt;
+    color: var(--text);
+  }
+  .highlight strong { color: var(--green-dark); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { font-size: 10pt; }
+    .page { padding: 1.5cm 1.5cm; max-width: 100%; }
+    .section { page-break-inside: avoid; }
+    .grid2, .grid3 { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <h1>CEFACL <span>—</span> Résumé du site web</h1>
+      <div class="subtitle">Document de présentation client · Bureau d'Ingénieur Conseil</div>
+    </div>
+    <div class="doc-header-right">
+      <strong>Document préparé le</strong><br>
+      Mai 2026<br>
+      <strong>Usage :</strong> Présentation client<br>
+      <strong>Version :</strong> 1.0
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <div class="icon">🌐</div>
+    <p>
+      Ce document résume le <strong>contenu et la structure du site web de CEFACL</strong>.
+      Le site est une page unique (one-page) en français, accessible sur ordinateur, tablette et mobile.
+      Il présente l'entreprise, ses services, ses réalisations et ses coordonnées.
+      Son objectif principal est de <strong>convaincre les décideurs et bailleurs de fonds</strong>
+      de la crédibilité et du professionnalisme de CEFACL.
+    </p>
+  </div>
+
+  <!-- 1. ACCUEIL -->
+  <div class="section">
+    <div class="section-title"><span class="num">01</span> Accueil — Première impression</div>
+    <p style="font-size:9.5pt;color:var(--muted);margin-bottom:.75rem;">
+      La page s'ouvre sur un diaporama de photos de chantiers (routes, ouvrages, infrastructure) qui défilent automatiquement.
+      En dessous, un bandeau défilant affiche les logos des partenaires et certifications. La partie basse présente
+      la promesse de l'entreprise en trois blocs côte à côte.
+    </p>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title">Slogan principal</div>
+        <p>"L'Excellence Technique au Service du Développement"<br>— depuis 1994, Abidjan, Côte d'Ivoire</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Résumé de l'activité</div>
+        <p>Bureau d'Ingénieur Conseil — Études · Travaux · Conseil · Audits depuis plus de 30 ans</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Appels à l'action</div>
+        <p>Deux boutons visibles :<br>• "Découvrir nos métiers"<br>• "Nous contacter"</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill">Fondé en <span>1994</span></div>
+      <div class="stat-pill"><span>+100</span> Réalisations</div>
+      <div class="stat-pill"><span>ISO 9001</span> Certifié</div>
+      <div class="stat-pill">Membre <span>FIDIC</span></div>
+    </div>
+  </div>
+
+  <!-- 2. À PROPOS -->
+  <div class="section">
+    <div class="section-title"><span class="num">02</span> À propos — Qui est CEFACL ?</div>
+    <div class="grid2">
+      <div>
+        <div class="sub">
+          <div class="sub-title">L'entreprise</div>
+          <p>CEFACL est un bureau d'ingénieur-conseil ivoirien fondé en 1994 par <strong>M. N'DRI Yao Théodore</strong>, Directeur Général.
+          Depuis plus de 30 ans, il accompagne les acteurs publics et privés dans la conception, le suivi et la réalisation de projets d'infrastructure à fort impact.</p>
+        </div>
+        <div class="sub">
+          <div class="sub-title">Équipe</div>
+          <p>Ingénieurs, architectes, économistes et spécialistes de l'environnement — tous secteurs couverts, du rural à l'urbain.</p>
+        </div>
+      </div>
+      <div>
+        <div class="sub">
+          <div class="sub-title">Chiffres clés affichés</div>
+          <div class="card" style="margin-top:.25rem">
+            <ul>
+              <li><strong>30+</strong> années d'expérience</li>
+              <li><strong>100+</strong> réalisations livrées</li>
+              <li><strong>28+</strong> communes servies</li>
+              <li><strong>6</strong> domaines d'expertise</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sub" style="margin-top:.75rem">
+          <div class="sub-title">Certifications affichées</div>
+          <div class="tag-list">
+            <span class="tag-item">FIDIC</span>
+            <span class="tag-item">CHA.N.I.E</span>
+            <span class="tag-item">ISO 9001 · N°463022 (Apave)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PRESTATIONS -->
+  <div class="section">
+    <div class="section-title"><span class="num">03</span> Prestations — Les 3 services principaux</div>
+    <p style="font-size:9pt;color:var(--muted);margin-bottom:.6rem;">Chaque prestation est présentée avec une photo de chantier, une description et une liste de missions détaillées.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title">📐 Études Techniques</div>
+        <ul>
+          <li>Identification et faisabilité</li>
+          <li>Avant-projet sommaire et détaillé</li>
+          <li>Études d'impact environnemental (EIE/EIES)</li>
+          <li>Études financières et économiques</li>
+          <li>APD / Dossiers de Consultation (DCE)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🏗️ Direction des Travaux</div>
+        <ul>
+          <li>Contrôle et suivi de travaux (OPC)</li>
+          <li>Direction et supervision de chantier</li>
+          <li>Assistance à la maîtrise d'ouvrage</li>
+          <li>Assistance à l'exploitation</li>
+          <li>Surveillance et audit technique</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">📄 Passation des Marchés</div>
+        <ul>
+          <li>Rédaction des DAO (Dossiers d'Appel d'Offres)</li>
+          <li>Analyse et évaluation des offres</li>
+          <li>Rédaction de marchés de travaux</li>
+          <li>Conseil en procurement international</li>
+          <li>Conformité BAD, BM, UE</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RÉALISATIONS -->
+  <div class="section">
+    <div class="section-title"><span class="num">04</span> Réalisations — Portfolio de projets</div>
+    <p style="font-size:9pt;color:var(--muted);margin-bottom:.6rem;">
+      Galerie de 8 photos illustrant des projets réels livrés à travers la Côte d'Ivoire depuis 30 ans.
+      Chaque photo est accompagnée d'un titre et d'une catégorie.
+    </p>
+    <div class="grid2">
+      <div class="card"><div class="card-title">🚧 Routes &amp; Transport</div><p>Travaux de terrassement et nivellement · Compactage et bitumage · Construction de pont sur cours d'eau</p></div>
+      <div class="card"><div class="card-title">💧 Hydraulique</div><p>Station de traitement d'eau potable · Réservoirs et équipements hydrauliques</p></div>
+      <div class="card"><div class="card-title">🏢 Bâtiments</div><p>Bâtiment administratif livré · Suivi de chantier et inspection</p></div>
+      <div class="card"><div class="card-title">⚡ SIG &amp; Énergie</div><p>Électrification rurale par énergie solaire</p></div>
+    </div>
+  </div>
+
+  <!-- 5. MÉTIERS -->
+  <div class="section">
+    <div class="section-title"><span class="num">05</span> Nos Métiers — 6 domaines d'expertise</div>
+    <p style="font-size:9pt;color:var(--muted);margin-bottom:.6rem;">
+      Chaque domaine dispose d'une carte cliquable qui ouvre une galerie photos spécifique.
+    </p>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">💧 Hydraulique &amp; Aménagement</div>
+        <p>Eau potable, hydraulique hydro-agricole, irrigation, assainissement urbain et rural, VRD.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🛣️ Routes &amp; Transport</div>
+        <p>Autoroutes, routes secondaires, ouvrages d'art, enquêtes routières, comptages trafic, études mobilité.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🏛️ Bâtiments &amp; Urbanisme</div>
+        <p>IGH, bâtiments courants, études architecturales, aménagements urbains.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🌿 Environnement</div>
+        <p>Études d'impact environnemental et social, études socio-économiques, gestion des déchets.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ SIG &amp; Énergie</div>
+        <p>Électrification rurale, énergies renouvelables, cartographies SIG, réseaux MT/BT.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🤝 Assistance &amp; Conseil</div>
+        <p>Maîtrise d'ouvrage déléguée, ingénierie sociale, appui aux collectivités et ministères.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. CLIENTS -->
+  <div class="section">
+    <div class="section-title"><span class="num">06</span> Nos Clients &amp; Partenaires</div>
+    <div class="grid2">
+      <div>
+        <div class="sub-title">Ministères de tutelle</div>
+        <div class="tag-list">
+          <span class="tag-item">Agriculture &amp; Développement Rural</span>
+          <span class="tag-item">Santé &amp; Hygiène Publique</span>
+          <span class="tag-item">Construction &amp; Urbanisme</span>
+          <span class="tag-item">Infrastructures Économiques</span>
+          <span class="tag-item">Environnement &amp; Forêts</span>
+          <span class="tag-item">Enseignement Technique &amp; FP</span>
+        </div>
+      </div>
+      <div>
+        <div class="sub-title">Bailleurs de fonds internationaux</div>
+        <div class="tag-list">
+          <span class="tag-item">BAD</span>
+          <span class="tag-item">Union Européenne</span>
+          <span class="tag-item">USAID</span>
+          <span class="tag-item">AFD / C2D</span>
+          <span class="tag-item">KFW</span>
+          <span class="tag-item">MCC</span>
+          <span class="tag-item">PACOM</span>
+          <span class="tag-item">FIRCA</span>
+          <span class="tag-item">PRICI</span>
+          <span class="tag-item">PAIA-ID</span>
+        </div>
+      </div>
+      <div>
+        <div class="sub-title">Sociétés d'État &amp; Agences</div>
+        <div class="tag-list">
+          <span class="tag-item">AGEROUTE</span>
+          <span class="tag-item">OIPR</span>
+          <span class="tag-item">ONEP</span>
+          <span class="tag-item">ONAD</span>
+          <span class="tag-item">BNETD</span>
+          <span class="tag-item">REMU</span>
+        </div>
+      </div>
+      <div>
+        <div class="sub-title">Collectivités territoriales</div>
+        <p style="font-size:9pt;color:var(--muted);">Plus de <strong>28 communes</strong> de Côte d'Ivoire · District de Yamoussoukro · Conseils Généraux de Toumodi, Jacqueville et Daoukro.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ÉQUIPE & VALEURS -->
+  <div class="section">
+    <div class="section-title"><span class="num">07</span> Équipe &amp; Valeurs</div>
+    <div class="grid2">
+      <div>
+        <div class="sub-title">Direction</div>
+        <p style="font-size:9.5pt;color:var(--muted);">
+          Sous la direction de <strong>M. N'DRI Yao Théodore</strong>, Directeur Général.
+          Équipe pluridisciplinaire : ingénieurs, architectes, économistes, spécialistes environnement.
+          Le site mentionne des opportunités de recrutement régulières.
+        </p>
+      </div>
+      <div>
+        <div class="sub-title">Les 5 valeurs affichées</div>
+        <div class="tag-list">
+          <span class="tag-item">🎯 Talent</span>
+          <span class="tag-item">📚 Connaissance</span>
+          <span class="tag-item">🏆 Expérience</span>
+          <span class="tag-item">⚖️ Intégrité</span>
+          <span class="tag-item">💪 Dévouement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. CONTACT -->
+  <div class="section">
+    <div class="section-title"><span class="num">08</span> Contact</div>
+    <div class="contact-grid">
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <span class="c-label">Adresse</span>
+          <span class="c-val">Riviera Bonoumin, Abidjan – Cocody<br>(Non loin du feu Abidjan MALL)<br>08 BP 1470 Abidjan 08, Côte d'Ivoire</span>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <span class="c-label">Téléphone</span>
+          <span class="c-val">(+225) 27 22 23 16 83<br>(+225) 07 07 83 85 44<br>(+225) 07 07 09 95 34</span>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">✉️</div>
+        <div>
+          <span class="c-label">Email</span>
+          <span class="c-val">infos@cefacl.com</span>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">🌐</div>
+        <div>
+          <span class="c-label">Site web</span>
+          <span class="c-val">www.cefacl.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:.75rem">
+      <strong>Formulaire de contact intégré :</strong> Le site dispose d'un formulaire de contact complet (nom, email, téléphone, objet de la demande, message) avec 10 catégories de sujets disponibles.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <div>Document généré depuis le site <strong>CEFACL</strong> · www.cefacl.com</div>
+    <div>Pour imprimer en PDF : Ctrl+P → <strong>"Enregistrer en PDF"</strong></div>
+  </div>
+
+</div>
+</body>
+</html>
